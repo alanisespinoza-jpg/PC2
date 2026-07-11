@@ -1,0 +1,8 @@
+import { useAuth } from "@/components/auth/useAuth"
+import type { ReactNode } from "react"
+import {Navigate} from "react-router-dom"
+export const ProtectedRoute = ({children}:{children:ReactNode}) =>{
+    const{token} = useAuth();
+    if(!token){
+        return <Navigate to="/login" replace/>;}
+        return <>{children}</>;};
